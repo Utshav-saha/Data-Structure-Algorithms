@@ -300,7 +300,7 @@ public:
     {
         Node<K, V> *sibling;
 
-        // X red cases (3,4)
+        // X not red cases (3,4)
         while (x != root && getColor(x) == 0)
         {
             // X on left
@@ -321,7 +321,7 @@ public:
                 Node<K, V> *left_nephew = sibling->left;
                 Node<K, V> *right_nephew = sibling->right;
 
-                // Both nephews black
+                // Both nephews black - 4.3
                 if ((!left_nephew || left_nephew->color == 0) && (!right_nephew || right_nephew->color == 0))
                 {
                     sibling->color = 1;
@@ -340,13 +340,17 @@ public:
                         sibling = parent->right;
                     }
 
-                    // Right nephew red
-                    sibling->color = parent->color;
-                    parent->color = 0;
-                    if (sibling->right)
-                        sibling->right->color = 0;
-                    left_rotate(parent);
-                    x = root;
+                    else
+                    {
+
+                        // Right nephew red
+                        sibling->color = parent->color;
+                        parent->color = 0;
+                        if (sibling->right)
+                            sibling->right->color = 0;
+                        left_rotate(parent);
+                        x = root;
+                    }
                 }
             }
 

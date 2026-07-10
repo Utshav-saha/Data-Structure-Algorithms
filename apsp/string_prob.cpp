@@ -1,4 +1,4 @@
-// Codeforces - String Problem
+// Codeforces - String Problem - 33b
 
 #include <bits/stdc++.h>
 using namespace std;
