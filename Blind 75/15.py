@@ -18,6 +18,27 @@ class Solution(object):
             left = i+1
             right = len(nums) - 1
 
-            while left < right
+            while left < right:
+
+                b,c = nums[left], nums[right]
+
+                current = a+b+c
+
+                if current < 0:
+                    left +=1
+
+                elif current > 0:
+                    right -= 1
+
+                else:
+                    result.append([a,b,c])
+
+                    left += 1
+                    right -= 1
+
+                    while left < right and nums[left] == nums[left-1]:
+                        left += 1
+
+        return result
 
 
